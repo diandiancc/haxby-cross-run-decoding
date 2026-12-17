@@ -1,0 +1,10 @@
+ds000105/
+results/
+adaptive/
+.venv/
+__pycache__/
+*.part
+.DS_Store
+*.nii*
+*.npy
+*.pdf
