@@ -53,3 +53,7 @@ decode.py 提供 ds000105 专用 NIfTI 读取与预处理。脚本按区块内�
 - [Haxby et al., Science, 2001](https://doi.org/10.1126/science.1063736)
 - [Hanson et al., NeuroImage, 2004](https://doi.org/10.1016/j.neuroimage.2004.05.020)
 - [O'Toole et al., Journal of Cognitive Neuroscience, 2005](https://doi.org/10.1162/0898929053467550)
+
+## 补充分析：视觉表征的跨轮次稳定性
+
+运行 `python3 download.py --all` 后执行 `python3 similarity.py`，即可单独复现这项分析。在同一被试的不同轮次之间，对八类刺激的区块响应计算全体素空间 Pearson 相关。每对轮次分别计算同类、异类平均相关，先按人汇总，再对六人等权平均。same_moved 与 different_moved 排除了两个区块出现在相同序位的配对。输出 similarity.csv，参考表见 [expected/similarity.csv](expected/similarity.csv)。六名被试共有 385 对轮次，这些配对共享扫描，不能视作独立被试。该分析不测量跨天稳定性或个体身份识别。

@@ -8,3 +8,6 @@ __pycache__/
 *.nii*
 *.npy
 *.pdf
+
+similarity.csv
+!expected/similarity.csv
