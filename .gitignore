@@ -11,3 +11,5 @@ __pycache__/
 
 similarity.csv
 !expected/similarity.csv
+
+metrics/
