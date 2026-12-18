@@ -2,6 +2,8 @@
 
 在 OpenNeuro ds000105 的 6 名被试、71 轮扫描中比较体素数量和分类器。每次完整留出一轮作为测试，每轮有 8 个类别各一个区块。自适应模型只使用外层训练集，通过内层留一轮选择体素数。全程使用单人独立训练、离线整轮预处理。仓库只含代码、公开数据清单及汇总指标。
 
+For **Stability-Guided Voxel Selection for Visual fMRI Decoding**, see the [fixed-budget experiments and post hoc checks](STABILITY.md) and [reference tables](expected/stability/).
+
 ## 复现
 
 已在 macOS、Python 3.9.6、NumPy 2.0.2 和 Matplotlib 3.9.4 下测试。需要 curl 和至少 3 GB 空间。Python 3.10 至 3.12 也可安装这组依赖。运行以下命令会从 OpenNeuro 公共存储下载约 1.83 GB 数据。

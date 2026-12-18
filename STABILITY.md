@@ -13,6 +13,8 @@ python3 split_check.py
 python3 identity.py
 python3 report.py
 python3 validate_stability.py
+python3 decomposition.py
+python3 sensitivity.py
 python3 plot_stability.py
 ```
 
@@ -32,3 +34,12 @@ python3 plot_stability.py
 [汇总表](expected/stability/summary.csv) 中 overlap_D 为相对 D 的同折重叠率，heldout_r 为测试轮与训练平均类别轮廓的平均相关，pair_cv 为 28 个类别对累计份额的变异系数，split_overlap 与 split_jaccard 为分半统计。测试标签只用于事后评估。主比较固定 500 体素与 both 分类器。M 的平均准确率为 94.97%，D 为 94.79%。[三项配对检验](expected/stability/tests.csv) 经 Holm 校正均未达到 0.05。不能据此主张稳定性加权普遍优于原始方法。
 
 参考 [Tarhan & Konkle, 2020](https://doi.org/10.1016/j.neuroimage.2019.116350)。本研究的八类轮间平均相关与该文建议的多条件可靠性选区流程不同。
+
+## Post hoc analyses
+
+Run the commands above from the repository root. Both scripts write aggregate CSVs to the ignored metrics directory. The reference tables below contain no individual block predictions.
+
+- [decomposition.py](decomposition.py) reads the downloaded scans. In each training fold, it retains voxels with centered profile norm above 1e-12 in every training run. It compares the top 500 voxels by profile correlation with the top 500 by variance ratio, using double precision and a fixed candidate set. [Overlap fractions](expected/stability/decomposition.csv) average to 90.73% on raw responses, 91.50% after subtracting each run's category mean per voxel, and 100% after also scaling each centered profile to unit length. Each person has equal weight. The mask and precision differ from the main grid.
+- [sensitivity.py](sensitivity.py) reads metrics/predictions.csv produced by stability.py. It compares equal rank fusion (M, mix50) against discrimination alone (D) for 500 voxels with the adjusted classifier (both). [Paired results](expected/stability/sensitivity.csv) show six corrections and five new errors. The participant-mean difference is +0.174 percentage points (pp), with exact two-sided sign-flip p = 1. The descriptive 95% percentile interval spans −1.04 to +1.39 pp using all 46,656 ordered bootstrap samples of six paired participant differences. Omission estimates recompute the mean over five people without refitting. Pooled percentages weight blocks equally.
+
+These exploratory analyses use the same six participants as the main grid. They do not establish a reproducible accuracy advantage.
